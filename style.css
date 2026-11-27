@@ -1,0 +1,206 @@
+
+/* CONFIGURACION GENERAL */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #eaf2f8;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #243b53;
+}
+
+/* ENCABEZADO */
+.encabezado {
+    background: linear-gradient(120deg, #12345a, #087eaa, #20a4a8);
+    color: white;
+    padding: 35px 0;
+    border-bottom: 5px solid #61d4d1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.encabezado h1 {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.encabezado p {
+    color: #d9f5f5;
+    margin: 0;
+    font-size: 15px;
+}
+
+/* TARJETAS */
+.card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(25,70,100,0.10);
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 8px 25px rgba(25,70,100,0.15);
+}
+
+/* TITULOS DE TARJETAS */
+.titulo-formulario,
+.titulo-tabla {
+    padding: 22px;
+    background: linear-gradient(120deg, #ffffff, #eaf8fc);
+    border-bottom: 2px solid #d8edf3;
+}
+
+.titulo-formulario h4,
+.titulo-tabla h4 {
+    color: #087eaa;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.titulo-formulario p,
+.titulo-tabla p {
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* ETIQUETAS */
+.form-label {
+    color: #254763;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* CAMPOS */
+.form-control {
+    padding: 12px;
+    border: 1px solid #cbdce8;
+    border-radius: 8px;
+    background: #f8fcff;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #16a6b2;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(22,166,178,0.15);
+}
+
+/* BOTON REGISTRAR */
+.btn-registrar {
+    background: linear-gradient(120deg, #087eaa, #16a6b2);
+    color: white;
+    padding: 13px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+}
+
+.btn-registrar:hover {
+    background: #075d82;
+    color: white;
+}
+
+/* BOTONES GENERALES */
+.btn {
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+/* BOTON EDITAR */
+.btn-warning {
+    background: #f5b942;
+    border: none;
+    color: #243b53;
+    font-weight: bold;
+}
+
+.btn-warning:hover {
+    background: #e4a52d;
+    color: #243b53;
+}
+
+/* BOTON ELIMINAR */
+.btn-danger {
+    background: #e05260;
+    border: none;
+}
+
+.btn-danger:hover {
+    background: #c93648;
+}
+
+/* BOTON CANCELAR */
+.btn-secondary {
+    background: #64748b;
+    border: none;
+}
+
+/* TABLA */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: #123f65;
+    color: white;
+    padding: 15px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+    border: none;
+}
+
+.table tbody td {
+    padding: 13px 12px;
+    font-size: 13px;
+    color: #34495e;
+    vertical-align: middle;
+}
+
+.table-striped tbody tr:nth-of-type(odd) td {
+    background-color: #edf7fb;
+}
+
+.table-hover tbody tr:hover td {
+    background-color: #d9f1f4;
+}
+
+/* MENSAJES */
+.alert {
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+/* PIE DE PAGINA */
+.pie-pagina {
+    background: #12345a;
+    color: #d9f5f5;
+    padding: 18px;
+    text-align: center;
+    margin-top: 35px;
+}
+
+.pie-pagina p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* PANTALLAS PEQUEÑAS */
+@media (max-width: 768px) {
+    .encabezado h1 {
+        font-size: 20px;
+    }
+
+    .encabezado {
+        padding: 25px 0;
+    }
+}
