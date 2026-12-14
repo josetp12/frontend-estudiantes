@@ -56,7 +56,6 @@ function mostrarEstudiantes(estudiantes) {
     estudiantes.forEach(estudiante => {
         const fila = tabla.insertRow();
 
-        // Orden correcto según tu index.html
         const datos = [
             estudiante.apellidos,
             estudiante.carrera,
@@ -70,7 +69,6 @@ function mostrarEstudiantes(estudiantes) {
             celda.textContent = valor ?? '';
         });
 
-        // Columna de acciones
         const acciones = fila.insertCell();
 
         const btnEditar = document.createElement('button');
@@ -102,12 +100,9 @@ function mostrarMensaje(texto, tipo) {
 
     alerta.className = `alert alert-${tipo}`;
     alerta.textContent = texto;
+    alerta.setAttribute('role', 'alert');
 
     mensaje.replaceChildren(alerta);
-
-    setTimeout(() => {
-        alerta.remove();
-    }, 4000);
 }
 
 // =====================================
@@ -129,18 +124,31 @@ function obtenerDatosFormulario() {
 // =====================================
 
 function validar(estudiante) {
-    if (
-        !estudiante.nombres ||
-        !estudiante.apellidos ||
-        !estudiante.carrera ||
-        !estudiante.correo ||
-        !estudiante.dni
-    ) {
-        return 'Todos los campos son obligatorios.';
+
+    form.classList.add('was-validated');
+
+    if (!form.checkValidity()) {
+        return 'Completa correctamente todos los campos.';
     }
 
     if (!/^[0-9]{8}$/.test(estudiante.dni)) {
-        return 'El DNI debe tener exactamente 8 dígitos.';
+        return 'El DNI debe contener exactamente 8 números.';
+    }
+
+    if (estudiante.nombres.length > 100) {
+        return 'Los nombres no deben superar 100 caracteres.';
+    }
+
+    if (estudiante.apellidos.length > 100) {
+        return 'Los apellidos no deben superar 100 caracteres.';
+    }
+
+    if (estudiante.carrera.length > 100) {
+        return 'La carrera no debe superar 100 caracteres.';
+    }
+
+    if (estudiante.correo.length > 150) {
+        return 'El correo no debe superar 150 caracteres.';
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(estudiante.correo)) {
@@ -151,7 +159,39 @@ function validar(estudiante) {
 }
 
 // =====================================
-// 6. REGISTRAR ESTUDIANTE
+// 6. PROCESAR RESPUESTAS DEL SERVIDOR
+// =====================================
+
+async function procesarError(respuesta) {
+    let datos = {};
+
+    try {
+        datos = await respuesta.json();
+    } catch (error) {
+        console.error('No se pudo leer la respuesta del servidor.');
+    }
+
+    if (datos.message) {
+        throw new Error(datos.message);
+    }
+
+    if (respuesta.status === 400) {
+        throw new Error('Los datos enviados no son válidos.');
+    }
+
+    if (respuesta.status === 404) {
+        throw new Error('No se encontró el estudiante solicitado.');
+    }
+
+    if (respuesta.status === 409) {
+        throw new Error('El DNI o correo ya se encuentra registrado.');
+    }
+
+    throw new Error('Ocurrió un error en el servidor.');
+}
+
+// =====================================
+// 7. REGISTRAR ESTUDIANTE
 // =====================================
 
 async function registrarEstudiante(evento) {
@@ -175,7 +215,7 @@ async function registrarEstudiante(evento) {
         });
 
         if (!respuesta.ok) {
-            throw new Error(`Error HTTP ${respuesta.status}`);
+            await procesarError(respuesta);
         }
 
         mostrarMensaje(
@@ -184,23 +224,21 @@ async function registrarEstudiante(evento) {
         );
 
         form.reset();
+        form.classList.remove('was-validated');
 
         await listarEstudiantes();
 
     } catch (error) {
         console.error(error);
 
-        mostrarMensaje(
-            'No se pudo registrar el estudiante. Verifica los datos y la conexión.',
-            'danger'
-        );
+        mostrarMensaje(error.message, 'danger');
     }
 }
 
 form.addEventListener('submit', registrarEstudiante);
 
 // =====================================
-// 7. CARGAR DATOS PARA EDITAR
+// 8. CARGAR DATOS PARA EDITAR
 // =====================================
 
 function cargarParaEditar(estudiante) {
@@ -212,6 +250,8 @@ function cargarParaEditar(estudiante) {
     document.getElementById('correo').value = estudiante.correo ?? '';
     document.getElementById('dni').value = estudiante.dni ?? '';
 
+    form.classList.remove('was-validated');
+
     btnRegistrar.classList.add('d-none');
     btnActualizar.classList.remove('d-none');
     btnCancelar.classList.remove('d-none');
@@ -220,11 +260,13 @@ function cargarParaEditar(estudiante) {
 }
 
 // =====================================
-// 8. CANCELAR EDICIÓN
+// 9. CANCELAR EDICIÓN
 // =====================================
 
 function cancelarEdicion() {
     form.reset();
+
+    form.classList.remove('was-validated');
 
     document.getElementById('idEstudiante').value = '';
 
@@ -236,7 +278,7 @@ function cancelarEdicion() {
 btnCancelar.addEventListener('click', cancelarEdicion);
 
 // =====================================
-// 9. ACTUALIZAR ESTUDIANTE
+// 10. ACTUALIZAR ESTUDIANTE
 // =====================================
 
 async function actualizarEstudiante() {
@@ -268,7 +310,7 @@ async function actualizarEstudiante() {
         });
 
         if (!respuesta.ok) {
-            throw new Error(`Error HTTP ${respuesta.status}`);
+            await procesarError(respuesta);
         }
 
         mostrarMensaje(
@@ -283,17 +325,14 @@ async function actualizarEstudiante() {
     } catch (error) {
         console.error(error);
 
-        mostrarMensaje(
-            'No se pudo actualizar al estudiante.',
-            'danger'
-        );
+        mostrarMensaje(error.message, 'danger');
     }
 }
 
 btnActualizar.addEventListener('click', actualizarEstudiante);
 
 // =====================================
-// 10. ELIMINAR ESTUDIANTE
+// 11. ELIMINAR ESTUDIANTE
 // =====================================
 
 async function eliminarEstudiante(id) {
@@ -311,7 +350,7 @@ async function eliminarEstudiante(id) {
         });
 
         if (!respuesta.ok) {
-            throw new Error(`Error HTTP ${respuesta.status}`);
+            await procesarError(respuesta);
         }
 
         mostrarMensaje(
@@ -324,15 +363,12 @@ async function eliminarEstudiante(id) {
     } catch (error) {
         console.error(error);
 
-        mostrarMensaje(
-            'No se pudo eliminar al estudiante.',
-            'danger'
-        );
+        mostrarMensaje(error.message, 'danger');
     }
 }
 
 // =====================================
-// 11. CARGAR LISTA AL INICIAR
+// 12. CARGAR LISTA AL INICIAR
 // =====================================
 
 listarEstudiantes();
