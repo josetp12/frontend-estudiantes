@@ -2,36 +2,54 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- CONFIGURACIÓN GENERAL DEL DOCUMENTO -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- TÍTULO QUE APARECE EN LA PESTAÑA DEL NAVEGADOR -->
     <title>Sistema de Gestión de Estudiantes</title>
 
+    <!-- ENLACE A BOOTSTRAP 5.3.3 PARA LOS ESTILOS Y COMPONENTES -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- ENLACE AL ARCHIVO CSS PROPIO DEL PROYECTO -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- ENCABEZADO -->
+    <!-- ================================================== -->
+    <!-- 1. ENCABEZADO PRINCIPAL DEL SISTEMA                -->
+    <!-- ================================================== -->
     <header class="encabezado">
         <div class="container">
+
+            <!-- NOMBRE PRINCIPAL DEL SISTEMA -->
             <h1>SISTEMA DE GESTIÓN DE ESTUDIANTES</h1>
+
+            <!-- DESCRIPCIÓN DEL SISTEMA -->
             <p>Administración y registro de estudiantes</p>
+
         </div>
     </header>
 
+    <!-- ================================================== -->
+    <!-- 2. CONTENIDO PRINCIPAL DE LA PÁGINA                -->
+    <!-- ================================================== -->
     <main class="container mt-4 mb-5">
 
-        <!-- MENSAJES -->
+        <!-- ESPACIO DONDE SE MOSTRARÁN LOS MENSAJES DE ÉXITO O ERROR -->
         <div id="mensaje" role="alert" aria-live="polite"></div>
 
         <div class="row g-4">
 
-            <!-- FORMULARIO -->
+            <!-- ================================================== -->
+            <!-- 3. FORMULARIO PARA REGISTRAR ESTUDIANTES           -->
+            <!-- ================================================== -->
             <div class="col-lg-4">
                 <div class="card formulario">
 
+                    <!-- TÍTULO Y DESCRIPCIÓN DEL FORMULARIO -->
                     <div class="titulo-formulario">
                         <h4>Registrar estudiante</h4>
                         <p>Complete todos los datos solicitados</p>
@@ -39,11 +57,13 @@
 
                     <div class="card-body">
 
+                        <!-- FORMULARIO PRINCIPAL -->
                         <form id="formEstudiante">
 
+                            <!-- CAMPO OCULTO PARA GUARDAR EL ID AL EDITAR -->
                             <input type="hidden" id="idEstudiante">
 
-                            <!-- NOMBRES -->
+                            <!-- 3.1 CAMPO PARA INGRESAR LOS NOMBRES -->
                             <div class="mb-3">
                                 <label for="nombres" class="form-label">
                                     Nombres
@@ -58,12 +78,13 @@
                                     autocomplete="given-name"
                                     required>
 
+                                <!-- MENSAJE SI NO SE INGRESAN LOS NOMBRES -->
                                 <div class="invalid-feedback">
                                     Los nombres son obligatorios.
                                 </div>
                             </div>
 
-                            <!-- APELLIDOS -->
+                            <!-- 3.2 CAMPO PARA INGRESAR LOS APELLIDOS -->
                             <div class="mb-3">
                                 <label for="apellidos" class="form-label">
                                     Apellidos
@@ -78,12 +99,13 @@
                                     autocomplete="family-name"
                                     required>
 
+                                <!-- MENSAJE SI NO SE INGRESAN LOS APELLIDOS -->
                                 <div class="invalid-feedback">
                                     Los apellidos son obligatorios.
                                 </div>
                             </div>
 
-                            <!-- CARRERA -->
+                            <!-- 3.3 CAMPO PARA INGRESAR LA CARRERA -->
                             <div class="mb-3">
                                 <label for="carrera" class="form-label">
                                     Carrera
@@ -97,12 +119,13 @@
                                     maxlength="100"
                                     required>
 
+                                <!-- MENSAJE SI NO SE INGRESA LA CARRERA -->
                                 <div class="invalid-feedback">
                                     La carrera es obligatoria.
                                 </div>
                             </div>
 
-                            <!-- CORREO -->
+                            <!-- 3.4 CAMPO PARA INGRESAR EL CORREO ELECTRÓNICO -->
                             <div class="mb-3">
                                 <label for="correo" class="form-label">
                                     Correo electrónico
@@ -117,12 +140,13 @@
                                     autocomplete="email"
                                     required>
 
+                                <!-- MENSAJE SI EL CORREO NO ES VÁLIDO -->
                                 <div class="invalid-feedback">
                                     Ingrese un correo electrónico válido.
                                 </div>
                             </div>
 
-                            <!-- DNI -->
+                            <!-- 3.5 CAMPO PARA INGRESAR EL DNI -->
                             <div class="mb-3">
                                 <label for="dni" class="form-label">
                                     DNI
@@ -141,12 +165,17 @@
                                     autocomplete="off"
                                     required>
 
+                                <!-- MENSAJE SI EL DNI NO TIENE 8 NÚMEROS -->
                                 <div class="invalid-feedback">
                                     El DNI debe contener exactamente 8 números.
                                 </div>
                             </div>
 
-                            <!-- BOTON REGISTRAR -->
+                            <!-- ================================================== -->
+                            <!-- 4. BOTONES PARA LAS OPERACIONES DEL FORMULARIO     -->
+                            <!-- ================================================== -->
+
+                            <!-- BOTÓN PARA REGISTRAR UN NUEVO ESTUDIANTE -->
                             <button
                                 type="submit"
                                 id="btnRegistrar"
@@ -154,7 +183,8 @@
                                 REGISTRAR ESTUDIANTE
                             </button>
 
-                            <!-- BOTON ACTUALIZAR -->
+                            <!-- BOTÓN PARA GUARDAR LOS CAMBIOS DE UN ESTUDIANTE -->
+                            <!-- d-none OCULTA ESTE BOTÓN INICIALMENTE -->
                             <button
                                 type="button"
                                 id="btnActualizar"
@@ -162,7 +192,8 @@
                                 ACTUALIZAR ESTUDIANTE
                             </button>
 
-                            <!-- BOTON CANCELAR -->
+                            <!-- BOTÓN PARA CANCELAR LA EDICIÓN -->
+                            <!-- TAMBIÉN PERMANECE OCULTO INICIALMENTE -->
                             <button
                                 type="button"
                                 id="btnCancelar"
@@ -176,11 +207,14 @@
                 </div>
             </div>
 
-            <!-- TABLA DE ESTUDIANTES -->
+            <!-- ================================================== -->
+            <!-- 5. TABLA PARA MOSTRAR LOS ESTUDIANTES REGISTRADOS  -->
+            <!-- ================================================== -->
             <div class="col-lg-8">
 
                 <div class="card tabla-card">
 
+                    <!-- TÍTULO Y DESCRIPCIÓN DE LA TABLA -->
                     <div class="titulo-tabla">
                         <h4>Estudiantes registrados</h4>
                         <p>Listado general de estudiantes</p>
@@ -188,10 +222,13 @@
 
                     <div class="card-body">
 
+                        <!-- PERMITE QUE LA TABLA SE ADAPTE A PANTALLAS PEQUEÑAS -->
                         <div class="table-responsive">
 
+                            <!-- TABLA PRINCIPAL DE ESTUDIANTES -->
                             <table class="table table-hover align-middle">
 
+                                <!-- ENCABEZADOS DE LAS COLUMNAS -->
                                 <thead>
                                     <tr>
                                         <th>Apellidos</th>
@@ -203,12 +240,20 @@
                                     </tr>
                                 </thead>
 
+                                <!--
+                                    CUERPO DE LA TABLA.
+                                    EL JAVASCRIPT CARGARÁ AQUÍ LOS ESTUDIANTES
+                                    OBTENIDOS DESDE LA API DE SPRING BOOT.
+                                -->
                                 <tbody id="tablaEstudiantes">
+
+                                    <!-- MENSAJE INICIAL MIENTRAS CARGAN LOS DATOS -->
                                     <tr>
                                         <td colspan="6" class="text-center">
                                             Cargando estudiantes...
                                         </td>
                                     </tr>
+
                                 </tbody>
 
                             </table>
@@ -224,12 +269,20 @@
 
     </main>
 
-    <!-- PIE DE PAGINA -->
+    <!-- ================================================== -->
+    <!-- 6. PIE DE PÁGINA DEL SISTEMA                       -->
+    <!-- ================================================== -->
     <footer class="pie-pagina">
         <p>Sistema de Gestión de Estudiantes | Spring Boot y MySQL</p>
     </footer>
 
+    <!-- ================================================== -->
+    <!-- 7. ENLACE A JAVASCRIPT DE BOOTSTRAP                -->
+    <!-- ================================================== -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 8. ENLACE AL ARCHIVO JAVASCRIPT DEL PROYECTO -->
+    <!-- AQUÍ SE CONTROLA EL REGISTRO, LISTADO, EDICIÓN Y ELIMINACIÓN -->
     <script src="app.js"></script>
 
 </body>
